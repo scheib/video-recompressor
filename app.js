@@ -790,3 +790,9 @@ el.form.addEventListener('submit', (e) => {
 });
 
 detectCapabilities();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+  });
+}

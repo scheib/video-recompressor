@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Video Recompressor icon">
+  <!-- Full-bleed solid background safe for both any and maskable icons -->
+  <rect x="0" y="0" width="512" height="512" fill="#172554"/>
+  <!-- Outer frame + inner cutout using filled rects for crisp cross-renderer PNG rasterization -->
+  <rect x="100" y="124" width="312" height="264" rx="38" fill="#60a5fa"/>
+  <rect x="114" y="138" width="284" height="236" rx="26" fill="#1e293b"/>
+  <!-- Film sprocket holes -->
+  <rect x="132" y="162" width="24" height="32" rx="6" fill="#60a5fa"/>
+  <rect x="132" y="240" width="24" height="32" rx="6" fill="#60a5fa"/>
+  <rect x="132" y="318" width="24" height="32" rx="6" fill="#60a5fa"/>
+  <rect x="356" y="162" width="24" height="32" rx="6" fill="#60a5fa"/>
+  <rect x="356" y="240" width="24" height="32" rx="6" fill="#60a5fa"/>
+  <rect x="356" y="318" width="24" height="32" rx="6" fill="#60a5fa"/>
+  <!-- Play triangle -->
+  <polygon points="228,214 228,298 302,256" fill="#3b82f6"/>
+  <!-- Filled emerald inward compression arrows -->
+  <polygon points="178,184 188,174 214,200 222,192 222,218 196,218 204,210" fill="#34d399"/>
+  <polygon points="334,328 324,338 298,312 290,320 290,294 316,294 308,302" fill="#34d399"/>
+</svg>
