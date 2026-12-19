@@ -42,6 +42,90 @@
         </p>
       </div>
 
+      <section class="sliders-section" aria-label="Target size and bitrate controls">
+        <div class="chip-row" id="chipRow" role="group" aria-label="Clean target size presets" hidden></div>
+
+        <div class="slider-card">
+          <div class="slider-head">
+            <label for="sizeRange" class="slider-title">
+              Target Output Size
+              <span class="badge" id="sizeDualBadge">-</span>
+              <span class="badge snapped" id="sizeSnapBadge" hidden>Snapped</span>
+            </label>
+            <div class="num-group">
+              <input
+                type="number"
+                id="sizeNum"
+                name="targetSizeMB"
+                step="0.1"
+                min="0.1"
+                inputmode="decimal"
+                aria-label="Target output size in decimal MB"
+                disabled
+              >
+              <span class="unit-tag">MB</span>
+            </div>
+          </div>
+          <input
+            type="range"
+            id="sizeRange"
+            class="mwg-range"
+            min="0"
+            max="1000"
+            step="1"
+            value="500"
+            disabled
+          >
+        </div>
+
+        <div class="slider-card">
+          <div class="slider-head">
+            <label for="bitrateRange" class="slider-title">
+              Video Bitrate
+              <span class="badge" id="bitrateBadge">-</span>
+              <span class="badge snapped" id="bitrateSnapBadge" hidden>Snapped</span>
+            </label>
+            <div class="num-group">
+              <input
+                type="number"
+                id="bitrateNum"
+                name="videoBitrateKbps"
+                step="10"
+                min="64"
+                inputmode="numeric"
+                aria-label="Video bitrate in kbps"
+                disabled
+              >
+              <span class="unit-tag">kbps</span>
+            </div>
+          </div>
+          <input
+            type="range"
+            id="bitrateRange"
+            class="mwg-range"
+            min="0"
+            max="1000"
+            step="1"
+            value="500"
+            disabled
+          >
+        </div>
+
+        <p class="budget-line" id="budgetSummary">
+          Select a video file to calibrate adaptive log-scale size and bitrate limits.
+        </p>
+
+        <div class="guard-banner" id="guardBanner" data-level="info" role="status" aria-live="polite" hidden>
+          <div class="guard-main">
+            <span id="guardIcon" aria-hidden="true">ℹ️</span>
+            <span id="guardText"></span>
+          </div>
+          <button type="button" id="rescueBtn" class="rescue-btn" hidden></button>
+        </div>
+
+        <p class="meta-summary" id="ramNotice" hidden></p>
+      </section>
+
       <fieldset class="options-grid" id="optionsFieldset">
         <legend>Encoding Options</legend>
 
@@ -54,18 +138,28 @@
           </select>
         </div>
 
-        <div class="field" id="bitrateFallbackField">
-          <label for="bitrateInput">Video Bitrate (kbps)</label>
-          <input
-            type="number"
-            id="bitrateInput"
-            name="bitrateKbps"
-            value="1000"
-            min="64"
-            max="50000"
-            step="50"
-            inputmode="numeric"
-          >
+        <div class="field">
+          <label for="scaleSelect">Output Resolution</label>
+          <select id="scaleSelect" name="scale" disabled>
+            <option value="0">Original</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fpsSelect">Frame Rate</label>
+          <select id="fpsSelect" name="fps" disabled>
+            <option value="0">Original</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="audioSelect">Audio Bitrate</label>
+          <select id="audioSelect" name="audioKbps" disabled>
+            <option value="128">128 kbps</option>
+            <option value="96">96 kbps</option>
+            <option value="64">64 kbps</option>
+            <option value="0">Mute (no audio)</option>
+          </select>
         </div>
       </fieldset>
 
@@ -87,7 +181,12 @@
       </div>
 
       <div id="resultPanel" class="result-panel" hidden>
-        <p id="resultSummary" class="result-summary"></p>
+        <div class="result-head">
+          <p id="resultSummary" class="result-summary"></p>
+          <button type="button" id="retryTighterBtn" class="rescue-btn" hidden>
+            Retry tighter (-20%)
+          </button>
+        </div>
         <a id="downloadLink" class="download-btn" hidden>Download Compressed Video</a>
       </div>
     </form>
